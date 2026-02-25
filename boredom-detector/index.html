@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>无聊程度检测仪 | Boredom Detector</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 开始页面 -->
+        <div id="start-screen" class="screen active">
+            <div class="container">
+                <div class="logo">
+                    <div class="logo-icon">🧪</div>
+                    <h1>无聊程度检测仪</h1>
+                    <p class="subtitle">BORDETOMETER v2.0</p>
+                </div>
+                <div class="warning-box">
+                    <div class="warning-icon">⚠️</div>
+                    <p>本仪器采用<strong>伪科学</strong>方法，通过40项严苛测试，精准诊断您的无聊程度。</p>
+                    <p class="small">预计耗时：视您的无聊程度而定</p>
+                </div>
+                <button id="start-btn" class="main-btn pulse">
+                    <span>开始检测</span>
+                    <span class="btn-icon">→</span>
+                </button>
+                <p class="hint">点击开始，即表示您同意被我们无情嘲讽</p>
+            </div>
+        </div>
+
+        <!-- 游戏主界面 -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="level-indicator">
+                    <span class="level-label">测试项目</span>
+                    <span id="level-number" class="level-num">1/12</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+            </div>
+            
+            <div id="level-container" class="container">
+                <div id="level-content">
+                    <!-- 关卡内容将在这里动态生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 过场动画界面 -->
+        <div id="transition-screen" class="screen">
+            <div class="container">
+                <div id="transition-icon" class="transition-icon">🎯</div>
+                <h2 id="transition-title">正在评估...</h2>
+                <p id="transition-comment" class="transition-comment"></p>
+                <div class="stats-mini">
+                    <span id="transition-stats"></span>
+                </div>
+                <button id="next-level-btn" class="main-btn">
+                    <span>继续下一关</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 最终报告页面 -->
+        <div id="report-screen" class="screen">
+            <div class="container">
+                <div class="report-header">
+                    <div class="report-icon">📋</div>
+                    <h1>诊断报告</h1>
+                    <p class="report-date" id="report-date"></p>
+                </div>
+                
+                <div class="report-card">
+                    <div id="boredom-level" class="boredom-level">
+                        <span class="level-title">无聊等级</span>
+                        <span id="level-title-text" class="level-value">轻度无聊</span>
+                    </div>
+                    <div id="boredom-score" class="boredom-score">
+                        <span class="score-num">0</span>
+                        <span class="score-label">/ 4100 分</span>
+                    </div>
+                </div>
+
+                <div class="report-charts">
+                    <h3>各项测试表现</h3>
+                    <div id="charts-container" class="charts-grid">
+                        <!-- 图表将在这里动态生成 -->
+                    </div>
+                </div>
+
+                <div class="diagnosis">
+                    <h3>📋 诊断书</h3>
+                    <p id="diagnosis-text"></p>
+                </div>
+
+                <div class="share-section">
+                    <button id="share-btn" class="main-btn">
+                        <span>📋 复制分享文案</span>
+                    </button>
+                    <p id="share-status" class="share-status"></p>
+                </div>
+
+                <button id="restart-btn" class="secondary-btn">
+                    <span>🔄 重新测试</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入JS文件 -->
+    <script src="js/ui.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/report.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
